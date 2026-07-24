@@ -9,7 +9,12 @@ import applicationRoutes from "./modules/application/application.routes.js";
 const app = express();
 
 /* ================= MIDDLEWARES ================= */
-app.use(cors());
+app.use(
+  cors({
+    origin: ["http://localhost:5173", env.CLIENT_URL],
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
